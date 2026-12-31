@@ -5,7 +5,7 @@ Opening a photo quickly and correctly must keep working.
 
 ## Start here
 
-- Read [README.md](README.md) for the current state, what comes next and the rules for working on this.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the current state, what comes next and the rules for working on this.
 - Read [SPEC.md](SPEC.md) for scope, decisions, known gaps and the next step.
 - Run commands from the repo root with Rust 1.95 or later (MSVC toolchain on Windows).
 
