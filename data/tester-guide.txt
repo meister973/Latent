@@ -15,7 +15,7 @@ START
 4. Click "Open folder" and choose a folder with raw photos, or drop a photo on the window.
 
 Your photos are never changed. Latent keeps your edits in small files next to them that end in
-.latent. Please still try it with copies first: this is an early version.
+.latent. Please still try it with copies first: this is the first public version.
 
 
 THINGS TO TRY

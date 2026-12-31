@@ -19,7 +19,7 @@ START
    ask whether Latent may see that folder.
 
 Your photos are never changed. Latent keeps your edits in small files next to them that end in
-.latent. Please still try it with copies first: this is an early version.
+.latent. Please still try it with copies first: this is the first public version.
 
 
 THINGS TO TRY

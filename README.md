@@ -8,7 +8,7 @@
 
 <p>
   <strong>A light, fast alternative to Lightroom without a cloud or a subscription, written in Rust.</strong><br>
-  Local, non-destructive, and free software under GPL-3.0-only. ("Latent" is a working name.)
+  Local, non-destructive, and free software under GPL-3.0-only.
 </p>
 
 <p>
@@ -257,7 +257,7 @@ To remove Latent, delete it from **Applications**. Settings and optional AI mode
 
 ## Status and known limits
 
-Latent **1.4.0** is an early public release. Even though originals are never modified, try it on copies of your photos first.
+Latent **1.4.0** is the first public release. Even though originals are never modified, try it on copies of your photos first.
 
 - **Testing coverage:** 1.4.0 ran on Windows 11 (RTX 3080, Vulkan and DirectX 12) across all 507 unit tests, 24 CC0 camera samples, exports, and starting the program with a raw. The Mac build passed all 508 tests and opened sample raws on GitHub's virtual Macs. Most of the checks are automatic: versions since 0.7.0 have hardly been used by hand yet, and 1.3.0 and 1.4.0 not at all on a real Mac.
 - **Not yet tested on real-world shoots:** Real HDR exposure brackets and real panorama shoots (only synthetic series from single raws so far), real camera cards, real photos between ISO 800 and 32000, film looks on portraits, Nikon HE files from a Z9 or Z6 III (checked on Zf and Z8), and several Sigma X3F models listed in [SPEC.md](SPEC.md).

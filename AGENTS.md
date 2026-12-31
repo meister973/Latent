@@ -1,6 +1,6 @@
 # Latent
 
-A light, fast raw photo developer in Rust, meant as a small alternative to Lightroom. ("Latent" is a working name.)
+A light, fast raw photo developer in Rust, meant as a small alternative to Lightroom.
 Opening a photo quickly and correctly must keep working.
 
 ## Start here
