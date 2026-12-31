@@ -1,0 +1,11 @@
+[package]
+name = "nikon-he"
+version = "0.1.0"
+edition = "2024"
+description = "Decodes the sensor data of Nikon raws with High Efficiency compression"
+license = "LGPL-2.1-only OR CDDL-1.0"
+repository = "https://github.com/LibRaw/LibRaw"
+publish = false
+
+[dependencies]
+rayon = "1.12.0"

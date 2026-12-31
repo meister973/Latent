@@ -1,0 +1,78 @@
+[package]
+name = "latent"
+version = "1.4.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+anyhow = "1.0.105"
+# Already part of ureq.
+base64 = "0.23.1"
+bytemuck = "1.25.2"
+eframe = { version = "0.38.1", default-features = false, features = ["wgpu"] }
+# Already part of egui, whose own list of fonts would bring Ubuntu-Light along. theme.rs takes what it needs.
+epaint_default_fonts = "0.38.1"
+half = { version = "2.7.1", features = ["bytemuck"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# Already part of rawler.
+jxl-oxide = { version = "0.12.6", default-features = false }
+# Already part of the PNG decoder.
+miniz_oxide = { version = "0.9.1", features = ["with-alloc"] }
+# Decodes Nikon's High Efficiency raws. Made from a part of LibRaw and with its license, see vendor/README.md.
+nikon-he = { path = "vendor/nikon-he" }
+pollster = "1"
+raw-window-handle = "0.6"
+rawler = "0.8.0"
+rayon = "1.12.0"
+# Runs the AI models that select things, on the processor. Pure Rust.
+rten = { version = "0.28", default-features = false, features = ["onnx_format"] }
+rten-tensor = "0.28"
+rfd = "0.18.0"
+serde = { version = "1.0.230", features = ["derive", "rc"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+# Uses the encryption that comes with the system, which adds the least to the program.
+ureq = { version = "3.6.1", default-features = false, features = ["native-tls-no-default"] }
+
+# The parts of Windows that know the monitor's colors and the recycle bin. eframe uses the same version.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_ColorSystem", "Win32_UI_Shell"] }
+
+# To open photos from the Finder, and for the colors of the window. eframe uses the same versions.
+[target.'cfg(target_os = "macos")'.dependencies]
+# Memory straight from the system. Already part of most others.
+libc = "0.2"
+objc2 = "0.6"
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "objc2", "CGColorSpace"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSError", "NSFileManager", "NSProcessInfo", "NSString", "NSURL"] }
+winit = { version = "0.30", default-features = false }
+
+# What eframe makes in a window, to test without one.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+raw-window-metal = "1.1"
+
+# The icon and version of the program on Windows, also when a Mac builds it.
+[build-dependencies]
+winresource = "0.1"
+
+# Never set panic = "abort" in any profile: raw.rs relies on unwinding to survive panics in the decoder.
+[profile.release]
+incremental = true
+
+# What to ship: smaller and slightly faster, but slow to link.
+[profile.dist]
+inherits = "release"
+incremental = false
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Raw decoding is unusably slow without optimization, even while debugging the app itself.
+[profile.dev.package."*"]
+opt-level = 3
+
+# wgpu 30.0.2 with a fix from version 31: changing the size of the window while something is computed
+# stopped the program. See vendor/README.md. Remove it once eframe uses wgpu 31.
+[patch.crates-io]
+wgpu-core = { path = "vendor/wgpu-core" }

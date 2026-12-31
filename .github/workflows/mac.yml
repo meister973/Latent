@@ -1,0 +1,94 @@
+# Builds and tries the Mac version, because that takes a Mac. Minutes on GitHub's Macs count ten times,
+# so this only runs for branches called mac…, for versions, and by hand.
+name: Mac
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["mac*"]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  LATENT_NEEDS_GPU: 1
+
+jobs:
+  tests:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: tests-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: tests-${{ hashFiles('Cargo.lock') }}-
+      - run: sw_vers && rustc --version && system_profiler SPDisplaysDataType
+      - run: cargo test --release --lib --no-run
+      - uses: actions/cache/save@v4
+        if: success() || failure()
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: tests-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+      - run: 'cargo test --release --lib gpu:: -- --nocapture --test-threads 1'
+      - run: cargo test --release --lib
+
+  app:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: app-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: app-${{ hashFiles('Cargo.lock') }}-
+      - run: tools/package-mac.sh
+      - uses: actions/cache/save@v4
+        if: success() || failure()
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: app-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Latent-mac
+          path: out/Latent-*-mac.zip
+          if-no-files-found: error
+
+  # Apart from the others, so that it can be tried again without building.
+  window:
+    needs: app
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Latent-mac
+          path: out
+      - name: Get some raws
+        run: gh release download samples-1 -D samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Try the window
+        run: tools/check-mac.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Checks
+          path: out/check

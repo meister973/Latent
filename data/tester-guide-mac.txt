@@ -1,0 +1,68 @@
+Latent VERSION for Mac
+
+A light, fast raw photo developer. For macOS 11 or later, on Macs with Apple's processors and with
+Intel's.
+
+Latent is free software under the GNU General Public License, version 3 (see LICENSE).
+Its source is at https://github.com/meister973/Latent.
+
+
+START
+
+1. Double-click the zip file, and drag Latent into your Applications folder.
+2. Double-click Latent. macOS will say that Apple could not check it, because the program isn't signed
+   yet. If you got it from someone you trust, click "Done" (not "Move to Trash").
+3. Open System Settings > Privacy & Security, scroll down to the note about Latent and click
+   "Open Anyway". This is only needed once.
+   On macOS 14 and older, right-click Latent and choose "Open" instead.
+4. Click "Open folder" and choose a folder with raw photos, or drop a photo on the window. macOS may
+   ask whether Latent may see that folder.
+
+Your photos are never changed. Latent keeps your edits in small files next to them that end in
+.latent. Please still try it with copies first: this is an early version.
+
+
+THINGS TO TRY
+
+- Look at all photos of a folder (G), give stars with 1 to 5, and show only some of them.
+- Pinch to zoom, move the photo with two fingers. The wheel of a mouse zooms.
+- Add your photo folders to the library (L), search in it, and put photos into albums (Cmd+K).
+- Copy photos from a camera card (File menu). The card isn't changed, but keep it until you have looked
+  at the copies.
+- Find the best of a few similar photos (N compares them, K keeps the better one).
+- Mark bad photos with X, and move all of them to the Trash (Photo menu). You can put them back.
+- Turn yourself and take three or more photos that overlap by a third, select them and merge them to a
+  panorama (Photo menu).
+- Make a photo look the way you like, and copy that to others (Copy and Paste, or Cmd+C and Cmd+V).
+  Cmd+Shift+V asks what to copy, like only the colors.
+- Crop and straighten (C), take out dust or people (H), change only the sky or the subject (M).
+- Export some photos (Cmd+E).
+
+Help > Keyboard shortcuts shows all of them. Double-click a slider to reset it.
+
+Some buttons that use AI ask before they download something, once. Everything runs on your computer,
+and your photos are never sent anywhere.
+
+
+WHAT HELPS MOST
+
+- Which Mac do you have, and does everything feel fast on it?
+- What did you look for and not find? What doesn't feel like a Mac program?
+- What did something you didn't expect?
+- Which photos look wrong, compared to your camera or other programs?
+
+If something goes wrong, open Help > About Latent, click "Copy details" and send that along with what
+you did.
+
+
+KNOWN TO BE MISSING
+
+- This is the first version for Macs. It was only tried on one in a data center, without anybody
+  sitting in front of it.
+- Raws from Sigma's Quattro cameras show only the camera's picture.
+
+
+REMOVE IT
+
+Delete Latent from Applications. Settings and AI models are in ~/Library/Application Support/Latent
+(in the Finder: Go > Go to Folder), which can go too.
